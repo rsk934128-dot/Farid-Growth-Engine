@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/ai-pricing-safeguard.ts';
+import '@/ai/flows/ai-portfolio-from-freelance-flow.ts';
