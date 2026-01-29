@@ -1,3 +1,5 @@
+"use client";
+
 import { Header } from "@/components/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, DollarSign, Handshake, Milestone, CheckSquare, Circle } from "lucide-react";
