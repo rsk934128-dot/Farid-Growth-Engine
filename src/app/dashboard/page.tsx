@@ -1,7 +1,36 @@
 import { Header } from "@/components/header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, DollarSign, GitBranch, Handshake, Milestone } from "lucide-react";
+import { CheckCircle2, DollarSign, Handshake, Milestone, CheckSquare, Circle } from "lucide-react";
 import { PRINCIPLES, BUNDLE_STRATEGIES, EXECUTION_ROADMAP } from "@/lib/constants";
+import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartConfig,
+} from "@/components/ui/chart"
+
+const revenueChartData = [
+  { phase: "0m", revenue: 0 },
+  { phase: "3m", revenue: 75 },
+  { phase: "6m", revenue: 150 },
+  { phase: "9m", revenue: 225 },
+  { phase: "12m", revenue: 300 },
+];
+
+const chartConfig = {
+  revenue: {
+    label: "Revenue",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
+
+const partnershipChecklist = [
+    { text: "API Integration Complete", completed: true },
+    { text: "Co-marketing campaign launch", completed: false },
+    { text: "Bundling in Base-Platform", completed: true },
+];
+
 
 export default function DashboardOverviewPage() {
   return (
@@ -32,21 +61,95 @@ export default function DashboardOverviewPage() {
               </div>
             </CardContent>
           </Card>
+          
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <DollarSign className="h-5 w-5 text-primary" />
-                Revenue Potential
+                Revenue Target
               </CardTitle>
+               <CardDescription>
+                Projected growth to $300k+ ARR in 12 months.
+              </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-4xl font-bold text-primary">$300k+</div>
-              <p className="text-xs text-muted-foreground">
-                potential recurring revenue to be unlocked in 6-12 months.
-              </p>
+              <ChartContainer config={chartConfig} className="h-[150px] w-full">
+                <LineChart
+                  accessibilityLayer
+                  data={revenueChartData}
+                  margin={{
+                    top: 5,
+                    right: 10,
+                    left: -20,
+                    bottom: 0,
+                  }}
+                >
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                  <XAxis
+                    dataKey="phase"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    tickFormatter={(value) => value}
+                  />
+                  <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    tickFormatter={(value) => `$${value}k`}
+                    domain={[0, 300]}
+                  />
+                  <Tooltip
+                    cursor={false}
+                    content={<ChartTooltipContent
+                      formatter={(value) => `$${value}k`}
+                      hideIndicator
+                     />}
+                  />
+                  <Line
+                    dataKey="revenue"
+                    type="monotone"
+                    stroke="var(--color-revenue)"
+                    strokeWidth={2}
+                    dot={true}
+                  />
+                </LineChart>
+              </ChartContainer>
             </CardContent>
           </Card>
         </div>
+
+        <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Milestone className="h-5 w-5 text-primary" />
+                6–12 Month Execution Roadmap
+              </CardTitle>
+              <CardDescription>
+                A phased approach to launch, generate revenue, and scale across four key phases.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {EXECUTION_ROADMAP.map((phase) => (
+                  <div key={phase.phase} className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">{phase.phase}</div>
+                      <div>
+                        <h4 className="font-semibold">{phase.title}</h4>
+                        <p className="text-xs text-muted-foreground">{phase.duration}</p>
+                      </div>
+                    </div>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc pl-5">
+                      {phase.tasks.map((task) => (
+                        <li key={task}>{task}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+        </Card>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Card>
@@ -68,35 +171,30 @@ export default function DashboardOverviewPage() {
               ))}
             </CardContent>
           </Card>
-          <Card className="lg:col-span-2">
+          
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Milestone className="h-5 w-5 text-primary" />
-                6–12 Month Execution Roadmap
+                <CheckSquare className="h-5 w-5 text-primary" />
+                Partnership Onboarding
               </CardTitle>
-              <CardDescription>
-                A phased approach to launch, generate revenue, and scale.
+               <CardDescription>
+                Key steps for successful partner integration.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-6 sm:grid-cols-3">
-                {EXECUTION_ROADMAP.map((phase) => (
-                  <div key={phase.phase} className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">{phase.phase}</div>
-                      <div>
-                        <h4 className="font-semibold">{phase.title}</h4>
-                        <p className="text-xs text-muted-foreground">{phase.duration}</p>
-                      </div>
-                    </div>
-                    <ul className="space-y-1 text-sm text-muted-foreground list-disc pl-5">
-                      {phase.tasks.map((task) => (
-                        <li key={task}>{task}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+                 <ul className="space-y-3">
+                    {partnershipChecklist.map((item) => (
+                      <li key={item.text} className="flex items-center gap-3">
+                        {item.completed ? (
+                            <CheckCircle2 className="h-5 w-5 text-green-500" />
+                        ) : (
+                            <Circle className="h-5 w-5 text-muted-foreground/50" />
+                        )}
+                        <span className="text-sm">{item.text}</span>
+                      </li>
+                    ))}
+                 </ul>
             </CardContent>
           </Card>
         </div>

@@ -1,5 +1,5 @@
 import type { GtmStrategy, Bundle, Pricing, Partnership, RoadmapPhase, Principle } from '@/lib/types';
-import { Target, Briefcase, ShieldCheck, UserCheck, Bot, Banknote, Rocket, GitMerge, Lightbulb, Scale, DollarSign } from 'lucide-react';
+import { Target, Briefcase, ShieldCheck, Bot, Banknote, Rocket, GitMerge, Lightbulb, Scale, DollarSign } from 'lucide-react';
 
 export const PRINCIPLES: Principle[] = [
   {
@@ -91,9 +91,9 @@ export const EXECUTION_ROADMAP: RoadmapPhase[] = [
     duration: "0–3 months",
     title: "Pilot Launch & GTM Prep",
     tasks: [
-      "Set up landing pages and demo videos.",
-      "Identify 20–30 pilot enterprise clients.",
-      "Launch FreelanceFlow + AI Portfolio bundle.",
+      "Set up landing pages & demos",
+      "Identify pilot clients",
+      "Launch initial bundles",
     ],
   },
   {
@@ -101,22 +101,33 @@ export const EXECUTION_ROADMAP: RoadmapPhase[] = [
     duration: "3–6 months",
     title: "Early Revenue & Partnerships",
     tasks: [
-      "Run 3-month paid pilots for TestPay Pilot & SimuGuard.",
-      "Acquire first 100–200 paid subscribers for MuseVerse + AI Portfolio.",
-      "Begin integration talks with potential SaaS partners.",
+      "Acquire first paid users",
+      "Run paid enterprise pilots",
+      "Begin partner integrations",
     ],
   },
   {
     phase: "3",
-    duration: "6–12 months",
-    title: "Scale & Optimize Revenue",
+    duration: "6–9 months",
+    title: "Scale & Optimize",
     tasks: [
-      "Convert pilots to annual licenses.",
-      "Monetize marketplace/premium features.",
-      "Expand partnerships (e.g., Shopify, freelance platforms).",
+      "Convert pilots to annual licenses",
+      "Expand marketing campaigns",
+      "Optimize user funnels",
+    ],
+  },
+  {
+    phase: "4",
+    duration: "9–12 months",
+    title: "Future Growth",
+    tasks: [
+      "Achieve $300K+ ARR target",
+      "Expand product lines",
+      "Hire for scale",
     ],
   },
 ];
+
 
 export const NAV_LINKS = [
     { href: "/dashboard", label: "Overview", icon: Target },
