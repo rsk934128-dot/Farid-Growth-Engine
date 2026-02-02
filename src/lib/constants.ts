@@ -134,5 +134,6 @@ export const NAV_LINKS = [
     { href: "/dashboard/gtm-strategy", label: "GTM Strategy", icon: Rocket },
     { href: "/dashboard/pricing", label: "Pricing", icon: DollarSign },
     { href: "/dashboard/partnerships", label: "Partnerships", icon: GitMerge },
+    { href: "/dashboard/ai-portfolio", label: "AI Portfolio Generator", icon: Bot },
     { href: "/dashboard/test-pay-simulation", label: "TestPay AI Guard", icon: Scale },
 ];
