@@ -1,5 +1,7 @@
 # Farid Growth Engine
 
+![Farid Growth Engine Banner](https://picsum.photos/seed/farid-growth-engine/1200/628)
+
 Farid Growth Engine is a comprehensive dashboard and strategic roadmap for a portfolio of B2B and B2C applications. It's built on the principles of trust, quality, and long-term value, showcasing an actionable plan for growth, marketing, and revenue generation.
 
 ## Features
@@ -40,8 +42,30 @@ To get this project running locally, follow these steps:
 
 The dashboard manages the strategy for the following applications:
 
-- **MuseVerse:** AI-driven video generation for content creators.
-- **FreelanceFlow:** A B2B SaaS platform for building a trusted freelance hiring ecosystem.
-- **TestPay Pilot:** Enterprise solution for safely launching payment systems.
-- **SimuGuard:** Enterprise cybersecurity simulation and governance platform.
-- **AI Portfolio & Blogging:** AI-powered tools to build a personal brand effortlessly.
+### MuseVerse
+*AI-driven video generation for content creators.*
+![MuseVerse Preview](https://picsum.photos/seed/museverse/800/400)
+
+---
+
+### FreelanceFlow
+*A B2B SaaS platform for building a trusted freelance hiring ecosystem.*
+![FreelanceFlow Preview](https://picsum.photos/seed/freelanceflow/800/400)
+
+---
+
+### TestPay Pilot
+*Enterprise solution for safely launching payment systems.*
+![TestPay Pilot Preview](https://picsum.photos/seed/testpay/800/400)
+
+---
+
+### SimuGuard
+*Enterprise cybersecurity simulation and governance platform.*
+![SimuGuard Preview](https://picsum.photos/seed/simuguard/800/400)
+
+---
+
+### AI Portfolio & Blogging
+*AI-powered tools to build a personal brand effortlessly.*
+![AI Portfolio & Blogging Preview](https://picsum.photos/seed/aiportfolio/800/400)
