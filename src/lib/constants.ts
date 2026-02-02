@@ -131,6 +131,7 @@ export const EXECUTION_ROADMAP: RoadmapPhase[] = [
 
 export const NAV_LINKS = [
     { href: "/dashboard", label: "Overview", icon: Target },
+    { href: "/dashboard/freelanceflow", label: "FreelanceFlow", icon: Briefcase },
     { href: "/dashboard/gtm-strategy", label: "GTM Strategy", icon: Rocket },
     { href: "/dashboard/pricing", label: "Pricing", icon: DollarSign },
     { href: "/dashboard/partnerships", label: "Partnerships", icon: GitMerge },
