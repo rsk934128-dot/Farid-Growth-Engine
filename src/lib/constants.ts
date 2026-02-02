@@ -1,5 +1,5 @@
 import type { GtmStrategy, Bundle, Pricing, Partnership, RoadmapPhase, Principle } from '@/lib/types';
-import { Target, Briefcase, ShieldCheck, Bot, Banknote, Rocket, GitMerge, Lightbulb, Scale, DollarSign } from 'lucide-react';
+import { Target, Briefcase, ShieldCheck, Bot, Banknote, Rocket, GitMerge, Lightbulb, Scale, DollarSign, Layers } from 'lucide-react';
 
 export const PRINCIPLES: Principle[] = [
   {
@@ -135,6 +135,7 @@ export const NAV_LINKS = [
     { href: "/dashboard/gtm-strategy", label: "GTM Strategy", icon: Rocket },
     { href: "/dashboard/pricing", label: "Pricing", icon: DollarSign },
     { href: "/dashboard/partnerships", label: "Partnerships", icon: GitMerge },
+    { href: "/dashboard/bundle-strategy", label: "Bundle Strategy", icon: Layers },
     { href: "/dashboard/ai-portfolio", label: "AI Portfolio Generator", icon: Bot },
     { href: "/dashboard/test-pay-simulation", label: "TestPay AI Guard", icon: Scale },
     { href: "/dashboard/simuguard", label: "SimuGuard", icon: ShieldCheck },
